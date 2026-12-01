@@ -11,6 +11,10 @@ using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using MailKit.Net.Smtp;
+using MailKit.Security;
+using MimeKit;
+using MailKit;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -81,6 +85,18 @@ builder.Services.AddRateLimiter(options =>
                 QueueLimit = 0,
                 AutoReplenishment = true
             }));
+
+    // CONTACT FORM RATE LIMIT
+    options.AddPolicy("contact-submit", context =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            factory: partition => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 3,
+                Window = TimeSpan.FromMinutes(5),
+                QueueLimit = 0,
+                AutoReplenishment = true
+            }));
 });
 
 // 4. CORS
@@ -91,6 +107,7 @@ builder.Services.AddCors(options =>
         policy.WithOrigins(
             "http://localhost:5173",
             "http://localhost:5174",
+            "http://localhost:5176",
             "https://litewaver.github.io"
         )
         .AllowAnyHeader()
@@ -105,6 +122,9 @@ builder.Services.AddDbContext<CommentDbContext>(options =>
         builder.Configuration.GetConnectionString("DefaultConnection")
     )
 );
+
+// 6. HTTP CLIENT FOR EXTERNAL API REQUESTS
+builder.Services.AddHttpClient();
 
 // 6. BUILD APPLICATION
 var app = builder.Build();
@@ -729,7 +749,129 @@ app.MapDelete("/api/comments/{id:guid}/reactions", async (
 // 16. SIGNALR HUB
 app.MapHub<CommentsHub>("/hubs/comments");
 
-// 17. START APPLICATION
+
+// 17. CONTACT FORM - SEND EMAIL THROUGH GMAIL
+app.MapPost("/contact", async (
+    ContactRequest request,
+    IConfiguration config) =>
+{
+    var name = request.Name?.Trim();
+    var email = request.Email?.Trim();
+    var subject = request.Subject?.Trim();
+    var message = request.Message?.Trim();
+
+    if (string.IsNullOrWhiteSpace(name) ||
+        name.Length > 100 ||
+        string.IsNullOrWhiteSpace(email) ||
+        email.Length > 254 ||
+        !new System.ComponentModel.DataAnnotations.EmailAddressAttribute().IsValid(email) ||
+        string.IsNullOrWhiteSpace(subject) ||
+        subject.Length > 150 ||
+        string.IsNullOrWhiteSpace(message) ||
+        message.Length < 10 ||
+        message.Length > 5000)
+    {
+        return Results.BadRequest(new
+        {
+            error = "Please provide a valid name, email, subject, and message."
+        });
+    }
+
+    var host = config["Smtp:Host"];
+    var portValue = config["Smtp:Port"];
+    var username = config["Smtp:Username"];
+    var password = config["Smtp:Password"];
+    var toEmail = config["Smtp:ToEmail"];
+
+    if (string.IsNullOrWhiteSpace(host) ||
+        !int.TryParse(portValue, out var port) ||
+        string.IsNullOrWhiteSpace(username) ||
+        string.IsNullOrWhiteSpace(password) ||
+        string.IsNullOrWhiteSpace(toEmail))
+    {
+        return Results.Problem(
+            "Email service is not configured.",
+            statusCode: 500
+        );
+    }
+
+    var emailMessage = new MimeMessage();
+
+    emailMessage.From.Add(
+        new MailboxAddress("Portfolio Contact Form", username)
+    );
+
+    emailMessage.To.Add(
+        MailboxAddress.Parse(toEmail)
+    );
+
+    emailMessage.ReplyTo.Add(
+        MailboxAddress.Parse(email)
+    );
+
+    emailMessage.Subject = $"Portfolio Contact: {subject}";
+
+    emailMessage.Body = new TextPart("plain")
+    {
+        Text = $"""
+        New portfolio contact message
+
+        Name: {name}
+        Email: {email}
+        Subject: {subject}
+
+        Message:
+        {message}
+        """
+    };
+
+    try
+    {
+        using var smtp = new SmtpClient();
+
+        await smtp.ConnectAsync(
+            host,
+            port,
+            SecureSocketOptions.StartTls
+        );
+
+        await smtp.AuthenticateAsync(username, password);
+
+        await smtp.SendAsync(emailMessage);
+
+        await smtp.DisconnectAsync(true);
+
+        return Results.Ok(new
+        {
+            message = "Your message was sent successfully!"
+        });
+    }
+    catch (Exception)
+    {
+        return Results.Problem(
+            "We couldn't send your message right now. Please try again later.",
+            statusCode: 500
+        );
+    }
+})
+.RequireRateLimiting("contact-submit");
+
+
+// 17. SIMULATED SPOTIFY CURRENTLY PLAYING ENDPOINT
+app.MapGet("/api/spotify/currently-playing", () =>
+{
+    return Results.Ok(new
+    {
+        isPlaying = true,
+        track = "Blinding Lights",
+        artist = "The Weeknd",
+        album = "After Hours",
+        durationMs = 200000,
+        progressMs = 84000
+    });
+});
+
+// 18. START APPLICATION
 app.Run();
 
 // 18. REQUEST MODELS
@@ -749,3 +891,4 @@ public record ReportCommentRequest(
     string? Reason,
     string? Details
 );
+

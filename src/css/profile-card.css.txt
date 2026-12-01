@@ -1,0 +1,407 @@
+
+/* ==========================================
+   VICTORIA JOSEPH — CYBERPUNK PROFILE CARD
+========================================== */
+
+.profile-card-scene {
+    width: min(100%, 440px);
+    margin: 65px auto;
+    padding: 20px;
+    perspective: 1200px;
+    animation: profileFloat 5s ease-in-out infinite;
+}
+
+.profile-card {
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 490px;
+    padding: 28px;
+
+    border: 1px solid rgba(145, 100, 255, 0.45);
+    border-radius: 24px;
+
+    background:
+        radial-gradient(
+            circle at var(--mouse-x) var(--mouse-y),
+            rgba(157, 91, 255, 0.24),
+            transparent 38%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(20, 15, 48, 0.97),
+            rgba(5, 8, 27, 0.98)
+        );
+
+    box-shadow:
+        0 0 25px rgba(130, 70, 255, 0.2),
+        0 0 65px rgba(0, 220, 255, 0.08),
+        inset 0 0 25px rgba(255, 255, 255, 0.025);
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform 180ms ease-out,
+        box-shadow 250ms ease;
+}
+
+/* Neon animated border */
+
+.profile-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 1px;
+    border-radius: inherit;
+
+    background: linear-gradient(
+        135deg,
+        #a855f7,
+        #00e5ff,
+        #ff4fd8,
+        #a855f7
+    );
+
+    background-size: 300% 300%;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    animation: neonBorder 6s linear infinite;
+}
+
+/* Background glow */
+
+.profile-card-glow {
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 250px;
+    height: 250px;
+    z-index: -1;
+
+    border-radius: 50%;
+    background: #9333ea;
+    filter: blur(100px);
+    opacity: 0.3;
+
+    pointer-events: none;
+}
+
+.profile-card-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    opacity: 0.12;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(150, 120, 255, 0.2) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(150, 120, 255, 0.2) 1px,
+            transparent 1px
+        );
+
+    background-size: 30px 30px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black,
+        transparent
+    );
+}
+
+/* Top status */
+
+.profile-card-top,
+.profile-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.profile-card-label,
+.profile-card-number,
+.profile-card-footer > span {
+    font-family: "Source Code Pro", monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.profile-card-label {
+    color: #a5f3fc;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 6px;
+
+    border-radius: 50%;
+    background: #4ade80;
+
+    box-shadow: 0 0 10px #4ade80;
+
+    animation: statusPulse 1.8s infinite;
+}
+
+.profile-card-number {
+    color: #a78bfa;
+}
+
+/* Avatar */
+
+.profile-card-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 112px;
+    height: 112px;
+    margin: 38px auto 25px;
+
+    border: 1px solid rgba(0, 229, 255, 0.7);
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(168, 85, 247, 0.4),
+            transparent 70%
+        ),
+        rgba(9, 15, 40, 0.9);
+
+    box-shadow:
+        0 0 20px rgba(0, 229, 255, 0.25),
+        inset 0 0 25px rgba(168, 85, 247, 0.2);
+
+    transform: translateZ(45px);
+}
+
+.profile-card-avatar span {
+    font-family: "Source Code Pro", monospace;
+    font-size: 35px;
+    font-weight: 800;
+    color: #fff;
+
+    text-shadow:
+        0 0 10px #a855f7,
+        0 0 25px #00e5ff;
+}
+
+/* Profile information */
+
+.profile-card-info {
+    text-align: center;
+    transform: translateZ(35px);
+}
+
+.profile-card-eyebrow {
+    margin-bottom: 8px;
+
+    color: #a78bfa;
+
+    font-family: "Source Code Pro", monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.profile-card-info h2 {
+    margin: 0;
+
+    color: #fff;
+    font-size: clamp(25px, 6vw, 32px);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.profile-card-info h3 {
+    margin-top: 10px;
+
+    color: #67e8f9;
+
+    font-family: "Source Code Pro", monospace;
+    font-size: 14px;
+    font-weight: 600;
+
+    text-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+}
+
+.bracket {
+    color: #e879f9;
+}
+
+.profile-card-description {
+    max-width: 290px;
+    margin: 15px auto 0;
+
+    color: #b7b6d1;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Skill tags */
+
+.profile-card-skills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 25px 0;
+
+    transform: translateZ(25px);
+}
+
+.profile-card-skills span {
+    padding: 7px 11px;
+
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    border-radius: 20px;
+
+    background: rgba(168, 85, 247, 0.1);
+
+    color: #ddd6fe;
+
+    font-family: "Source Code Pro", monospace;
+    font-size: 10px;
+}
+
+/* Footer */
+
+.profile-card-footer {
+    padding-top: 18px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+    transform: translateZ(30px);
+}
+
+.profile-card-footer > span {
+    color: #a5a3c7;
+}
+
+.neon-star {
+    color: #f0abfc;
+    text-shadow: 0 0 10px #e879f9;
+}
+
+/* Social links */
+
+.profile-card-links {
+    display: flex;
+    gap: 12px;
+}
+
+.profile-card-links a {
+    display: grid;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+
+    border: 1px solid rgba(103, 232, 249, 0.35);
+    border-radius: 10px;
+
+    color: #67e8f9;
+    text-decoration: none;
+
+    transition: 0.25s ease;
+}
+
+.profile-card-links a:hover {
+    color: white;
+
+    border-color: #e879f9;
+    background: rgba(168, 85, 247, 0.25);
+
+    box-shadow: 0 0 18px rgba(232, 121, 249, 0.4);
+
+    transform: translateY(-3px);
+}
+
+/* Floating animation */
+
+@keyframes profileFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* Neon border animation */
+
+@keyframes neonBorder {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 300% 50%;
+    }
+}
+
+/* Status pulse */
+
+@keyframes statusPulse {
+    50% {
+        opacity: 0.4;
+        box-shadow: 0 0 3px #4ade80;
+    }
+}
+
+/* Responsive design */
+
+@media (max-width: 480px) {
+    .profile-card-scene {
+        margin: 35px auto;
+        padding: 12px;
+    }
+
+    .profile-card {
+        min-height: 460px;
+        padding: 22px 17px;
+    }
+
+    .profile-card-label,
+    .profile-card-number {
+        font-size: 8px;
+    }
+
+    .profile-card-avatar {
+        width: 95px;
+        height: 95px;
+        margin-top: 30px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-card-scene,
+    .profile-card::before,
+    .status-dot {
+        animation: none;
+    }
+
+    .profile-card {
+        transition: none;
+    }
+}

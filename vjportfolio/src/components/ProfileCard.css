@@ -1,0 +1,466 @@
+
+/* =================================
+   PROFILE CARD SECTION
+================================= */
+
+.holo-profile-section {
+  min-height: 650px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 70px 20px;
+
+  perspective: 1400px;
+}
+
+/* =================================
+   FLOATING ANIMATION
+================================= */
+
+.holo-card-float {
+  width: 600px;
+  max-width: 100%;
+
+  animation: holoFloat 5s ease-in-out infinite;
+}
+
+@keyframes holoFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+/* =================================
+   MAIN GLASS CARD
+================================= */
+
+.holo-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 380px;
+
+  padding: 28px;
+
+  border-radius: 25px;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(39, 19, 65, 0.88),
+      rgba(13, 17, 39, 0.82),
+      rgba(54, 17, 57, 0.78)
+    );
+
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  box-shadow:
+    0 0 12px rgba(255, 60, 180, 0.6),
+    0 0 35px rgba(158, 60, 255, 0.35),
+    0 0 65px rgba(255, 115, 70, 0.18),
+    inset 0 0 30px rgba(255, 255, 255, 0.08);
+
+  transform:
+    rotateX(var(--rx))
+    rotateY(var(--ry));
+
+  transform-style: preserve-3d;
+
+  transition: transform 0.15s ease-out;
+}
+
+/* Neon gradient border */
+
+.holo-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  padding: 2px;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    120deg,
+    #ff4da6,
+    #a855f7,
+    #ff8b45,
+    #22d3ee,
+    #ff4da6
+  );
+
+  background-size: 300% 300%;
+  animation: neonBorder 6s linear infinite;
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+  z-index: 3;
+}
+
+@keyframes neonBorder {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =================================
+   GLASS REFLECTION
+================================= */
+
+.holo-reflection {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at var(--mx) var(--my),
+      rgba(255, 255, 255, 0.24),
+      transparent 38%
+    );
+
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Subtle glass texture */
+
+.holo-noise {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(255, 255, 255, 0.018) 4px
+    );
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.holo-header {
+  position: relative;
+  z-index: 4;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 35px;
+}
+
+.holo-label {
+  color: #e4b8ff;
+
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.holo-x-logo {
+  color: white;
+  font-size: 29px;
+  font-weight: 300;
+
+  text-shadow: 0 0 15px #d946ef;
+}
+
+/* =================================
+   PROFILE CONTENT
+================================= */
+
+.holo-main {
+  position: relative;
+  z-index: 4;
+
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* Portrait frame */
+
+.holo-avatar-frame {
+  flex-shrink: 0;
+
+  width: 155px;
+  height: 155px;
+
+  padding: 4px;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #ff4da6,
+    #a855f7,
+    #ff8b45
+  );
+
+  box-shadow:
+    0 0 15px #ff4da6,
+    0 0 35px rgba(168, 85, 247, 0.6);
+}
+
+.holo-avatar {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  border-radius: 50%;
+  border: 3px solid #291536;
+}
+
+.holo-identity {
+  min-width: 0;
+  color: white;
+}
+
+.holo-verified {
+  color: #ff9bd4;
+
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.holo-identity h2 {
+  margin: 9px 0 4px;
+
+  color: #fff;
+  font-size: clamp(23px, 4vw, 32px);
+  font-weight: 700;
+
+  text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.holo-handle {
+  color: #d6a7ff;
+  margin: 0 0 18px;
+  font-size: 14px;
+}
+
+.holo-bio {
+  color: #eee1ff;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =================================
+   LOCATION AND LINKS
+================================= */
+
+.holo-meta {
+  position: relative;
+  z-index: 4;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+
+  margin-top: 30px;
+  padding-bottom: 24px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+
+  color: #e6d5ff;
+  font-size: 13px;
+}
+
+.holo-meta a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.holo-icon {
+  color: #ff85d2;
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+/* =================================
+   BOTTOM SOCIAL LINKS
+================================= */
+
+.holo-bottom {
+  position: relative;
+  z-index: 4;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+  margin-top: 24px;
+}
+
+.holo-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.holo-socials a {
+  padding: 10px 13px;
+
+  color: #f3dfff;
+  text-decoration: none;
+
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+
+  border: 1px solid rgba(213, 120, 255, 0.65);
+  border-radius: 7px;
+
+  background: rgba(168, 85, 247, 0.1);
+
+  transition: 0.3s ease;
+}
+
+.holo-socials a:hover {
+  color: white;
+
+  border-color: #ff72cb;
+
+  background: rgba(255, 77, 166, 0.2);
+
+  box-shadow: 0 0 18px rgba(255, 77, 166, 0.5);
+
+  transform: translateY(-3px);
+}
+
+.holo-id {
+  color: #bca4d8;
+  font-family: monospace;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+/* =================================
+   CORNER LIGHTS
+================================= */
+
+.holo-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+
+  border: 2px solid #ff9be7;
+  z-index: 4;
+}
+
+.top-left {
+  top: 12px;
+  left: 12px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.top-right {
+  top: 12px;
+  right: 12px;
+  border-left: 0;
+  border-bottom: 0;
+}
+
+.bottom-left {
+  bottom: 12px;
+  left: 12px;
+  border-right: 0;
+  border-top: 0;
+}
+
+.bottom-right {
+  bottom: 12px;
+  right: 12px;
+  border-left: 0;
+  border-top: 0;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 600px) {
+  .holo-profile-section {
+    min-height: auto;
+    padding: 55px 15px;
+  }
+
+  .holo-card-float {
+    width: 100%;
+    max-width: 430px;
+  }
+
+  .holo-card {
+    padding: 20px;
+    min-height: 390px;
+  }
+
+  .holo-main {
+    gap: 15px;
+  }
+
+  .holo-avatar-frame {
+    width: 105px;
+    height: 105px;
+  }
+
+  .holo-identity h2 {
+    font-size: 21px;
+  }
+
+  .holo-bio {
+    font-size: 12px;
+  }
+
+  .holo-meta {
+    gap: 12px;
+  }
+
+  .holo-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-card-float,
+  .holo-card::before {
+    animation: none;
+  }
+
+  .holo-card {
+    transition: none;
+  }
+}

@@ -333,3 +333,170 @@ audio, {
   color: white;
   text-align: center;
 }
+
+.collaborators-card {
+  position: relative;
+  overflow: hidden;
+  max-width: 350px;
+  padding: 28px;
+  margin: 24px;
+
+  background: rgba(10, 5, 15, 0.85);
+  backdrop-filter: blur(15px);
+
+  border: 1px solid rgba(255, 105, 180, 0.4);
+  border-radius: 14px;
+
+  box-shadow:
+    0 0 20px rgba(255, 20, 147, 0.25),
+    inset 0 0 35px rgba(255, 20, 147, 0.2);
+
+  transition: all 0.4s ease;
+}
+
+.collaborators-card:hover {
+  box-shadow:
+    0 0 35px rgba(255, 20, 147, 0.5),
+    inset 0 0 45px rgba(255, 20, 147, 0.3);
+}
+
+/* Pink heart wallpaper */
+.heart-wallpaper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.28;
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ctext x='10' y='30' font-size='22' fill='%23ff69b4'%3E%E2%99%A5%3C/text%3E%3Ctext x='70' y='65' font-size='16' fill='%23ffb6d9'%3E%E2%99%A5%3C/text%3E%3Ctext x='30' y='105' font-size='13' fill='%23ff1493'%3E%E2%99%A5%3C/text%3E%3Ctext x='95' y='15' font-size='12' fill='%23ff69b4'%3E%E2%99%A5%3C/text%3E%3C/svg%3E");
+
+  background-size: 120px 120px;
+
+  background-color: transparent;
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 110%
+  );
+}
+
+/* Inner pink lighting */
+.collaborators-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 20, 147, 0.2),
+    transparent 75%
+  );
+}
+
+/* Keep text above wallpaper */
+.collaborators-content {
+  position: relative;
+  z-index: 2;
+}
+
+.collaborators-title {
+  color: #ffc1e3;
+  font-size: 22px;
+  margin-bottom: 28px;
+}
+
+.collaborator-links {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.collaborator-links a {
+  color: #fff0fa;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.collaborator-links a:hover {
+  color: #ff69b4;
+  text-shadow: 0 0 12px #ff1493;
+}
+
+.love-caption {
+  margin-top: 30px;
+  text-align: center;
+  color: #ff91c8;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+
+  .cyber-btn {
+    --glow: 0;                      /* 0 = dead, 1 = fully lit. JS animates this. */
+    font: 600 1.25rem/1 "Chakra Petch", ui-monospace, monospace;
+    letter-spacing: .12em;
+    color: var(--neon);
+    background: rgba(0, 240, 255, calc(var(--glow) * .08));
+    border: 2px solid var(--neon);
+    padding: 1rem 2.4rem;
+    border-radius: 2px;
+    cursor: pointer;
+    opacity: calc(.18 + var(--glow) * .82);
+    text-shadow: 0 0 calc(var(--glow) * 10px) var(--neon);
+    box-shadow:
+      0 0 calc(var(--glow) * 18px) rgba(0, 240, 255, .75),
+      inset 0 0 calc(var(--glow) * 14px) rgba(0, 240, 255, .35);
+  }
+  .cyber-btn:focus-visible { outline: 2px solid #ff00c8; outline-offset: 4px; }
+
+  .replay {
+    font: 500 .95rem "Chakra Petch", ui-monospace, monospace;
+    color: var(--muted);
+    background: none;
+    border: 1px solid #2a2f3d;
+    padding: .6rem 1.2rem;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .replay:hover { color: var(--text); border-color: var(--muted); }
+
+
+    .spotify-card {
+    max-width: 640px;
+    margin: 2rem auto;
+    padding: 1.25rem;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #1db954 0%, #121212 55%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    color: #fff;
+  }
+
+  .spotify-card__header {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .spotify-card__emoji {
+    font-size: 2rem;
+  }
+
+  .spotify-card__title {
+    margin: 0;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    color: #fff;
+  }
+
+  .spotify-card__subtitle {
+    margin: 0.2rem 0 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 480px) {
+    .spotify-card { padding: 1rem; border-radius: 16px; }
+    .spotify-card__title { font-size: 1.2rem; }
+  }

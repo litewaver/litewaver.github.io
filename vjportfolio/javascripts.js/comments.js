@@ -105,18 +105,20 @@ commentForm.addEventListener("submit", async (event) => {
 // Start the real-time connection
 async function startComments() {
 
+    // Load comments independently of SignalR
     try {
-
-        await connection.start();
-
-        console.log("Connected to live comment feed!");
-
         await loadComments();
-
+        console.log("Comments loaded successfully!");
     } catch (error) {
+        console.error("Failed to load comments:", error);
+    }
 
+    // Start real-time updates separately
+    try {
+        await connection.start();
+        console.log("Connected to live comment feed!");
+    } catch (error) {
         console.error("SignalR connection failed:", error);
-
     }
 
 }

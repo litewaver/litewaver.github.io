@@ -1,0 +1,506 @@
+
+/* ==========================================
+   HOLOGRAPHIC GLASS IDENTITY CARD
+   LITEWAVER // DIGITAL IDENTITY
+========================================== */
+
+.profile-card-scene {
+    width: min(100%, 460px);
+    margin: 70px auto;
+    padding: 25px;
+    perspective: 1400px;
+    animation: profileFloat 6s ease-in-out infinite;
+}
+
+.profile-card {
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 540px;
+    padding: 30px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 28px;
+
+    /* Transparent glass material */
+    background:
+        radial-gradient(
+            circle at var(--mouse-x) var(--mouse-y),
+            rgba(255, 255, 255, 0.28),
+            transparent 38%
+        ),
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.13),
+            rgba(255, 255, 255, 0.025) 45%,
+            rgba(255, 255, 255, 0.09)
+        );
+
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    backdrop-filter: blur(24px) saturate(180%);
+
+    box-shadow:
+        0 25px 80px rgba(0, 0, 0, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.5),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.15);
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform 180ms ease-out,
+        box-shadow 300ms ease;
+}
+
+/* Animated pink / purple / orange glass edge */
+
+.profile-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    padding: 2px;
+    border-radius: inherit;
+
+    background: linear-gradient(
+        135deg,
+        #ff5db1,
+        #a855f7,
+        #ff9b54,
+        #ec4899,
+        #8b5cf6
+    );
+
+    background-size: 300% 300%;
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    animation: glassEdge 8s ease infinite;
+}
+
+/* Glossy reflection */
+
+.profile-card::after {
+    content: "";
+    position: absolute;
+    inset: -50% -100%;
+    z-index: 2;
+
+    background: linear-gradient(
+        115deg,
+        transparent 35%,
+        rgba(255, 255, 255, 0.04) 43%,
+        rgba(255, 255, 255, 0.28) 50%,
+        rgba(255, 255, 255, 0.04) 57%,
+        transparent 65%
+    );
+
+    transform: translateX(-55%) rotate(10deg);
+    pointer-events: none;
+
+    animation: glassReflection 8s ease-in-out infinite;
+}
+
+.profile-card > :not(.profile-card-glow):not(.profile-card-grid) {
+    position: relative;
+    z-index: 1;
+}
+
+/* Ambient lighting */
+
+.profile-card-glow {
+    position: absolute;
+    top: -100px;
+    right: -90px;
+
+    width: 280px;
+    height: 280px;
+
+    border-radius: 50%;
+
+    background: #c026d3;
+    filter: blur(100px);
+    opacity: 0.35;
+
+    pointer-events: none;
+}
+
+/* Subtle glass texture */
+
+.profile-card-grid {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    opacity: 0.12;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 255, 255, 0.2) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.2) 1px,
+            transparent 1px
+        );
+
+    background-size: 35px 35px;
+
+    mask-image: linear-gradient(
+        to bottom,
+        black,
+        transparent 85%
+    );
+}
+
+/* Top identity bar */
+
+.profile-card-top,
+.profile-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-card-label,
+.profile-card-number,
+.profile-card-footer > span {
+    font-family: "Source Code Pro", monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.profile-card-label {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.profile-card-number {
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+
+    border-radius: 50%;
+    background: #86efac;
+
+    box-shadow: 0 0 12px #86efac;
+
+    animation: statusPulse 2s infinite;
+}
+
+/* Profile avatar */
+
+.profile-card-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 120px;
+    height: 120px;
+    margin: 42px auto 24px;
+
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.3),
+            rgba(168, 85, 247, 0.18),
+            rgba(255, 105, 180, 0.2)
+        );
+
+    box-shadow:
+        0 0 30px rgba(236, 72, 153, 0.2),
+        0 0 50px rgba(168, 85, 247, 0.18),
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+
+    transform: translateZ(55px);
+}
+
+.profile-card-avatar span {
+    color: white;
+
+    font-family: "Source Code Pro", monospace;
+    font-size: 38px;
+    font-weight: 800;
+
+    text-shadow:
+        0 0 12px #ec4899,
+        0 0 25px #a855f7;
+}
+
+/* Profile text */
+
+.profile-card-info {
+    text-align: center;
+    transform: translateZ(40px);
+}
+
+.profile-card-eyebrow {
+    margin-bottom: 9px;
+
+    color: #f0abfc;
+
+    font-family: "Source Code Pro", monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+.profile-card-info h2 {
+    margin: 0;
+
+    color: #fff;
+
+    font-family: Arial, sans-serif;
+    font-size: clamp(26px, 6vw, 34px);
+    font-weight: 700;
+    letter-spacing: -1px;
+
+    text-shadow: 0 2px 18px rgba(255, 255, 255, 0.2);
+}
+
+.profile-card-info h3 {
+    margin-top: 11px;
+
+    color: #f5c5ed;
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.bracket {
+    color: #fb923c;
+}
+
+.profile-card-description {
+    max-width: 290px;
+    margin: 16px auto 0;
+
+    color: rgba(255, 255, 255, 0.78);
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Skill tags */
+
+.profile-card-skills {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin: 25px 0;
+
+    transform: translateZ(30px);
+}
+
+.profile-card-skills span {
+    padding: 7px 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    color: rgba(255, 255, 255, 0.9);
+
+    font-family: "Source Code Pro", monospace;
+    font-size: 10px;
+
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+/* Social footer */
+
+.profile-card-footer {
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+    transform: translateZ(35px);
+}
+
+.profile-card-footer > span {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.neon-star {
+    color: #fb923c;
+    text-shadow: 0 0 12px #fb923c;
+}
+
+.profile-card-links {
+    display: flex;
+    gap: 11px;
+}
+
+.profile-card-links a {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    color: white;
+    text-decoration: none;
+
+    transition: 250ms ease;
+}
+
+.profile-card-links a:hover {
+    border-color: #f0abfc;
+
+    background: rgba(236, 72, 153, 0.2);
+
+    box-shadow:
+        0 0 18px rgba(236, 72, 153, 0.4),
+        0 0 30px rgba(168, 85, 247, 0.2);
+
+    transform: translateY(-4px);
+}
+
+/* Floating animation */
+
+@keyframes profileFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-13px) rotate(0.5deg);
+    }
+}
+
+/* Moving gradient edge */
+
+@keyframes glassEdge {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Glossy light movement */
+
+@keyframes glassReflection {
+    0%, 35% {
+        transform: translateX(-55%) rotate(10deg);
+    }
+
+    75%, 100% {
+        transform: translateX(55%) rotate(10deg);
+    }
+}
+
+@keyframes statusPulse {
+    50% {
+        opacity: 0.45;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+    .profile-card-scene {
+        margin: 35px auto;
+        padding: 12px;
+    }
+
+    .profile-card {
+        min-height: 510px;
+        padding: 23px 18px;
+    }
+
+    .profile-card-avatar {
+        width: 100px;
+        height: 100px;
+        margin-top: 32px;
+    }
+
+    .profile-card-label,
+    .profile-card-number {
+        font-size: 8px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .profile-card-scene,
+    .profile-card::before,
+    .profile-card::after,
+    .status-dot {
+        animation: none;
+    }
+
+    .profile-card {
+        transition: none;
+    }
+}
+
+/* =================================
+   HOLOGRAPHIC RAINBOW FOIL EFFECT
+================================= */
+
+.profile-card {
+    --foil-x: 50%;
+    --foil-y: 50%;
+}
+
+.profile-card::after {
+    background:
+        radial-gradient(
+            circle at var(--mouse-x) var(--mouse-y),
+            rgba(255, 255, 255, 0.42),
+            transparent 28%
+        ),
+        linear-gradient(
+            125deg,
+            transparent 15%,
+            rgba(255, 0, 170, 0.12) 30%,
+            rgba(0, 220, 255, 0.18) 45%,
+            rgba(180, 100, 255, 0.16) 60%,
+            transparent 80%
+        );
+
+    background-size: 100% 100%;
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+/* Neon hover glow */
+
+.profile-card:hover {
+    box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.45),
+        0 0 25px rgba(168, 85, 247, 0.35),
+        0 0 50px rgba(236, 72, 153, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.6);
+}
