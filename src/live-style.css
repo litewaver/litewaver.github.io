@@ -30,6 +30,9 @@ body {
 main {
   background-color: #04021f;
   font-family: "Geist Mono", monospace;
+  display: flex;
+flex-direction: column;
+flex: 1;
 }
 
 #about-content {
@@ -62,13 +65,34 @@ ul li {
   padding: 10px 16px;
 }
 
+
+/* Responsive portfolio footer */
 footer {
-  position: fixed;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  text-align: center;
-  
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: auto;
+    padding: 20px 16px;
+
+    text-align: center;
+    background: rgba(17, 24, 39, 0.88);
+    color: #d1fae5;
+
+    border-top: 1px solid rgba(52, 211, 153, 0.2);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    z-index: 50;
+}
 
 
 
@@ -503,3 +527,63 @@ audio, {
     .spotify-card__title { font-size: 1.2rem; }
   }
   
+
+/* FOOTER RESPONSIVE FIX */
+footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+footer ul li {
+    margin: 0;
+}
+
+footer a {
+    max-width: 100%;
+}
+
+footer .footer-copyright {
+    text-align: center;
+    line-height: 1.7;
+}
+
+footer .visitor-counter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    max-width: 100%;
+}
+
+@media (max-width: 600px) {
+    footer {
+        padding: 16px 10px;
+        gap: 10px;
+    }
+
+    footer ul {
+        gap: 5px;
+    }
+
+    footer ul li a {
+        margin: 4px !important;
+        font-size: 18px;
+    }
+
+    footer .visitor-counter {
+        gap: 6px;
+        font-size: 11px;
+    }
+
+    #topbtn {
+        position: static;
+        margin: 5px auto;
+        display: block;
+    }
+}
