@@ -1,36 +1,24 @@
+/* ==========================================================================
+   litewaver.github.io - cleaned + mobile-friendly stylesheet
+   Design is unchanged; this fixes broken CSS and adds responsive rules.
+   ========================================================================== */
+
+/* @import rules MUST be the first thing in the file or they are ignored. */
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap");
+
+@config "./tailwindcss-config.js";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-@import url("https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap");
-@config "./tailwindcss-config.js";
-@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap");
 
+/* Defaults for variables used below. If your HTML defines these in its own
+   <style>, that later definition wins and these are just a safety net. */
 :root {
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-  }
-}
-
-body {
-
-
-
-}
-
-.light-mode {
-  background-color: bisque;
-  color:#342b75;
-}
-
-
-main {
-  background-color: #04021f;
-  font-family: "Geist Mono", monospace;
-}
-
-#about-content {
+  --neon: #00f0ff;
+  --muted: #8a92a6;
+  --text: #e6e9f2;
+  --carousel-height: clamp(220px, 60vw, 480px);
+  --nav-height: 64px;
 }
 
 @layer base {
@@ -43,32 +31,193 @@ main {
   }
 }
 
+/* --------------------------------------------------------------------------
+   Base / global
+   -------------------------------------------------------------------------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height); /* anchor links clear the fixed navbar */
+}
+
 body {
-  
+  overflow-x: hidden;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+main {
+  background-color: #04021f;
+  font-family: "Geist Mono", monospace;
+}
+
+/* Both spellings exist in your CSS ("light" and "lite"), so both are kept.
+   Check which one your JS toggles and delete the other. */
+.light-mode {
+  background-color: bisque;
+  color: #342b75;
+}
+
+.lite-mode {
+  background-color: bisque;
+  color: #050125;
+}
+
+/* Media never wider than its container */
+img,
+video,
+audio,
+svg,
+iframe {
+  max-width: 100%;
+}
+img,
+video {
+  height: auto;
+}
+iframe {
+  border: 0;
+}
+
+/* Long links / emails wrap instead of pushing the page wider */
+a,
+p,
+li,
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
 }
 
 ul li {
   list-style: none;
   margin: 0 15px;
-  text-wrap:wrap;
- flex-wrap: wrap;
 }
 
+/* Links */
+a,
+i {
+  color: #adc8fc;
+  transition: all 0.2s ease-in-out;
+}
+
+footer a,
+i:hover {
+  color: #f8f6e8;
+  transition: all 0.2s ease-in-out;
+}
+
+/* --------------------------------------------------------------------------
+   Forms (contact form + community message box)
+   -------------------------------------------------------------------------- */
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+textarea,
+select {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  font-size: 16px; /* 16px+ stops iOS Safari zooming in on focus */
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+textarea {
+  min-height: 8rem;
+}
+
+button,
+[type="submit"],
+.btn {
+  min-height: 44px; /* comfortable tap target */
+  font-size: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   Navbar
+   -------------------------------------------------------------------------- */
 #navbar {
   position: fixed;
-  
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
   padding: 10px 16px;
+  background-color: transparent;
 }
 
+.navbar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 5%;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Hamburger hidden on desktop */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+#home {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh; /* avoids the mobile address-bar jump */
+  padding: calc(var(--nav-height) + 16px) 1rem 2rem;
+  box-sizing: border-box;
+  background: linear-gradient(to bottom, #050125, #c1859e);
+  color: white;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Footer + social icons
+   -------------------------------------------------------------------------- */
 footer {
   position: fixed;
   left: 0;
   bottom: 0;
   width: 100%;
   text-align: center;
-  
+  padding-bottom: env(safe-area-inset-bottom);
+}
 
-
+#special-link ul,
+ul#special-link {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 12px;
+  padding: 0;
+}
 
 #special-link li a {
   position: relative;
@@ -109,82 +258,55 @@ footer {
   text-shadow: 0 0 10px powderblue;
 }
 
-#navbar {
-  background-color: transparent;
-}
-
-/* link hover effect*/
-
-a,
-i {
-  color: #adc8fc;
-  -moz-transition: all 0.2s ease-in;
-  -o-transition: all 0.2s ease-in;
-  -webkit-transition: all 0.2s ease-in;
-  transition: all 0.2s ease-in-out;
-}
-
-footer a,
-i:hover {
-  color: #f8f6e8;
-  -moz-transition: all 0.2s ease-in;
-  -o-transition: all 0.2s ease-in;
-  -webkit-transition: all 0.2s ease-in;
-  transition: all 0.2s ease-in-out;
-}
-
-
+/* Back-to-top button */
 #topbtn {
-position: fixed;
-bottom: 50px;
-right: 60px;
-padding: 10px 15px;
-z-index: 100;
-cursor: pointer;
-color: bisque;
-border-radius: 5px;
-
+  position: fixed;
+  bottom: 50px;
+  right: 60px;
+  padding: 10px 15px;
+  z-index: 100;
+  cursor: pointer;
+  color: bisque;
+  border-radius: 5px;
 }
 
-
- .product {
-      display: flex;
-      align-items: center;
-      border: 2px solid lightgray;
-      padding: 10px;
-      margin: 10px;
-      border-radius: 10px;
-      width: 300px;
-    }
-
-    .product img {
-      width: 100px;
-      height: 100px;
-      border-radius: 8px;
-    }
-
-    .buy-button {
-      margin-left: auto;
-      font-size: 24px;
-      cursor: pointer;
-      color: green;
-
- 
-
-.lite-mode {
-
-background-color: bisque;
-color: #050125;
+/* --------------------------------------------------------------------------
+   Product cards
+   -------------------------------------------------------------------------- */
+.product {
+  display: flex;
+  align-items: center;
+  border: 2px solid lightgray;
+  padding: 10px;
+  margin: 10px;
+  border-radius: 10px;
+  width: 300px;
+  max-width: calc(100% - 20px); /* never wider than the screen */
+  box-sizing: border-box;
 }
 
-img,
-video,
-audio, {
-  max-width: 100%;}
+.product img {
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
 
-  .carousel-inner {
+.buy-button {
+  margin-left: auto;
+  font-size: 24px;
+  cursor: pointer;
+  color: green;
+}
+
+/* --------------------------------------------------------------------------
+   Carousel
+   -------------------------------------------------------------------------- */
+.carousel-inner {
   overflow: hidden;
   position: relative;
+  isolation: isolate; /* keeps slide z-index (5000) from covering the navbar */
   min-height: var(--carousel-height);
 }
 
@@ -210,32 +332,46 @@ audio, {
   padding: 2em;
   left: 0;
   bottom: 0;
+  box-sizing: border-box;
 }
 
-.carousel-btn { ... }
+.carousel-btn {
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
 .carousel-btn--prev-next {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
 }
 
-.carousel-btn--prev { left: 2em; }
-.carousel-btn--next { right: 2em; }
+.carousel-btn--prev {
+  left: 2em;
+}
+.carousel-btn--next {
+  right: 2em;
+}
 
+/* --------------------------------------------------------------------------
+   Visitor counter + resume
+   -------------------------------------------------------------------------- */
 .visitor-counter {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding: 12px;
-    font-family: monospace;
-    color: #e4a4e5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  font-family: monospace;
+  color: #e4a4e5;
 }
 
 .visitor-counter img {
-    height: 25px;
-    width: auto;
-    border-radius: 6px;
+  height: 25px;
+  width: auto;
+  border-radius: 6px;
 }
 
 .resume-container {
@@ -255,102 +391,27 @@ audio, {
   pointer-events: none;
 }
 
-/* Display GIF when hovering over button */
 .resume-container:hover #purpleGif {
   display: block;
 }
 
-/* Navbar */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 5%;
-}
-
-/* Desktop navigation */
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    list-style: none;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: inherit;
-}
-
-/* Hide hamburger on desktop */
-.menu-toggle {
-    display: none;
-    background: transparent;
-    border: none;
-    color: inherit;
-    font-size: 24px;
-    cursor: pointer;
-}
-
-/* Mobile navigation */
-@media screen and (max-width: 768px) {
-
-    .menu-toggle {
-        display: block;
-        
-    }
-
-    .nav-links {
-        display: none;
-        flex-direction: column;
-        position: absolute;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        padding: 25px;
-        background: #101820;
-        gap: 25px;
-        z-index: 1000;
-    }
-
-    /* Show menu when active */
-    .nav-links.active {
-        display: flex;
-    }
-
-    .nav-links li {
-        text-align: center;
-    }
-}
-
-
-#home {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  background: linear-gradient(to bottom, #050125, #c1859e);
-  color: white;
-  text-align: center;
-}
-
+/* --------------------------------------------------------------------------
+   Collaborators card
+   -------------------------------------------------------------------------- */
 .collaborators-card {
   position: relative;
   overflow: hidden;
   max-width: 350px;
   padding: 28px;
   margin: 24px;
-
   background: rgba(10, 5, 15, 0.85);
+  -webkit-backdrop-filter: blur(15px);
   backdrop-filter: blur(15px);
-
   border: 1px solid rgba(255, 105, 180, 0.4);
   border-radius: 14px;
-
   box-shadow:
     0 0 20px rgba(255, 20, 147, 0.25),
     inset 0 0 35px rgba(255, 20, 147, 0.2);
-
   transition: all 0.4s ease;
 }
 
@@ -366,18 +427,11 @@ audio, {
   inset: 0;
   pointer-events: none;
   opacity: 0.28;
-
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ctext x='10' y='30' font-size='22' fill='%23ff69b4'%3E%E2%99%A5%3C/text%3E%3Ctext x='70' y='65' font-size='16' fill='%23ffb6d9'%3E%E2%99%A5%3C/text%3E%3Ctext x='30' y='105' font-size='13' fill='%23ff1493'%3E%E2%99%A5%3C/text%3E%3Ctext x='95' y='15' font-size='12' fill='%23ff69b4'%3E%E2%99%A5%3C/text%3E%3C/svg%3E");
-
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ctext x='10' y='30' font-size='22' fill='%23ff69b4'%3E%E2%99%A5%3C/text%3E%3Ctext x='70' y='65' font-size='16' fill='%23ffb6d9'%3E%E2%99%A5%3C/text%3E%3Ctext x='30' y='105' font-size='13' fill='%23ff1493'%3E%E2%99%A5%3C/text%3E%3Ctext x='95' y='15' font-size='12' fill='%23ff69b4'%3E%E2%99%A5%3C/text%3E%3C/svg%3E");
   background-size: 120px 120px;
-
   background-color: transparent;
-  mask-image: linear-gradient(
-    to bottom,
-    black,
-    transparent 110%
-  );
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 110%);
+  mask-image: linear-gradient(to bottom, black, transparent 110%);
 }
 
 /* Inner pink lighting */
@@ -386,7 +440,6 @@ audio, {
   position: absolute;
   inset: 0;
   pointer-events: none;
-
   background: radial-gradient(
     ellipse at center,
     rgba(255, 20, 147, 0.2),
@@ -431,72 +484,218 @@ audio, {
   letter-spacing: 4px;
 }
 
+/* --------------------------------------------------------------------------
+   Cyber button
+   -------------------------------------------------------------------------- */
+.cyber-btn {
+  --glow: 0; /* 0 = dead, 1 = fully lit. JS animates this. */
+  font: 600 1.25rem/1 "Chakra Petch", ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  color: var(--neon);
+  background: rgba(0, 240, 255, calc(var(--glow) * 0.08));
+  border: 2px solid var(--neon);
+  padding: 1rem 2.4rem;
+  border-radius: 2px;
+  cursor: pointer;
+  opacity: calc(0.18 + var(--glow) * 0.82);
+  text-shadow: 0 0 calc(var(--glow) * 10px) var(--neon);
+  box-shadow:
+    0 0 calc(var(--glow) * 18px) rgba(0, 240, 255, 0.75),
+    inset 0 0 calc(var(--glow) * 14px) rgba(0, 240, 255, 0.35);
+}
+
+.cyber-btn:focus-visible {
+  outline: 2px solid #ff00c8;
+  outline-offset: 4px;
+}
+
+.replay {
+  font: 500 0.95rem "Chakra Petch", ui-monospace, monospace;
+  color: var(--muted);
+  background: none;
+  border: 1px solid #2a2f3d;
+  padding: 0.6rem 1.2rem;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.replay:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+/* --------------------------------------------------------------------------
+   Spotify card
+   -------------------------------------------------------------------------- */
+.spotify-card {
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #1db954 0%, #121212 55%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  color: #fff;
+}
+
+.spotify-card iframe {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.spotify-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.spotify-card__emoji {
+  font-size: 2rem;
+}
+
+.spotify-card__title {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.2;
+  color: #fff;
+}
+
+.spotify-card__subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   MOBILE
+   ========================================================================== */
+
+/* Tablet and down: hamburger menu, footer in normal flow */
+@media (max-width: 900px) {
+  #navbar {
+    background: rgba(4, 2, 31, 0.9);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px 20px 24px;
+    background: #101820;
+    gap: 8px;
+    z-index: 1000;
+    max-height: calc(100vh - var(--nav-height));
+    max-height: calc(100dvh - var(--nav-height));
+    overflow-y: auto;
+  }
+
+  /* Show menu when active (your JS should toggle the "active" class) */
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links li {
+    margin: 0;
+    text-align: center;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 12px;
+  }
+
+  /* A fixed footer would cover the screen on a phone */
+  footer {
+    position: static;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  h1 {
+    font-size: clamp(1.6rem, 7vw, 2.2rem);
+  }
+
+  section {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  #topbtn {
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    right: 16px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Social icons: smaller circles, still 48px tap targets */
+  #special-link li {
+    margin: 0 6px;
+  }
+  #special-link li a {
+    width: 48px;
+    height: 48px;
+    line-height: 51px;
+    font-size: 24px;
+  }
+
+  .collaborators-card {
+    margin: 16px auto;
+    padding: 20px;
+  }
+  .love-caption {
+    letter-spacing: 2px;
+  }
+
+  .slide-caption {
+    padding: 1em;
+  }
+  .carousel-btn--prev {
+    left: 0.5em;
+  }
+  .carousel-btn--next {
+    right: 0.5em;
+  }
 
   .cyber-btn {
-    --glow: 0;                      /* 0 = dead, 1 = fully lit. JS animates this. */
-    font: 600 1.25rem/1 "Chakra Petch", ui-monospace, monospace;
-    letter-spacing: .12em;
-    color: var(--neon);
-    background: rgba(0, 240, 255, calc(var(--glow) * .08));
-    border: 2px solid var(--neon);
-    padding: 1rem 2.4rem;
-    border-radius: 2px;
-    cursor: pointer;
-    opacity: calc(.18 + var(--glow) * .82);
-    text-shadow: 0 0 calc(var(--glow) * 10px) var(--neon);
-    box-shadow:
-      0 0 calc(var(--glow) * 18px) rgba(0, 240, 255, .75),
-      inset 0 0 calc(var(--glow) * 14px) rgba(0, 240, 255, .35);
-  }
-  .cyber-btn:focus-visible { outline: 2px solid #ff00c8; outline-offset: 4px; }
-
-  .replay {
-    font: 500 .95rem "Chakra Petch", ui-monospace, monospace;
-    color: var(--muted);
-    background: none;
-    border: 1px solid #2a2f3d;
-    padding: .6rem 1.2rem;
-    border-radius: 2px;
-    cursor: pointer;
-  }
-  .replay:hover { color: var(--text); border-color: var(--muted); }
-
-
-    .spotify-card {
-    max-width: 640px;
-    margin: 2rem auto;
-    padding: 1.25rem;
-    border-radius: 20px;
-    background: linear-gradient(145deg, #1db954 0%, #121212 55%);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    color: #fff;
+    padding: 0.9rem 1.4rem;
+    font-size: 1.05rem;
+    max-width: 100%;
   }
 
-  .spotify-card__header {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    margin-bottom: 1rem;
+  .spotify-card {
+    padding: 1rem;
+    border-radius: 16px;
   }
-
-  .spotify-card__emoji {
-    font-size: 2rem;
-  }
-
   .spotify-card__title {
-    margin: 0;
-    font-size: 1.4rem;
-    line-height: 1.2;
-    color: #fff;
+    font-size: 1.2rem;
   }
+}
 
-  .spotify-card__subtitle {
-    margin: 0.2rem 0 0;
-    font-size: 0.9rem;
-    opacity: 0.8;
+/* Respect "reduce motion" system setting */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-
-  @media (max-width: 480px) {
-    .spotify-card { padding: 1rem; border-radius: 16px; }
-    .spotify-card__title { font-size: 1.2rem; }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
+}

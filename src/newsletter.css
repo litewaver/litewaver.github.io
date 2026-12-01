@@ -1,0 +1,375 @@
+
+/* =========================================
+   LITEWAVER - HOLOGRAPHIC NEWSLETTER
+========================================= */
+
+.newsletter-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    padding: 110px 20px;
+    background:
+        radial-gradient(ellipse at 20% 40%, rgba(16, 185, 129, .12), transparent 45%),
+        radial-gradient(ellipse at 85% 60%, rgba(236, 72, 153, .12), transparent 40%),
+        linear-gradient(135deg, #080c12, #111827, #080c12);
+    color: white;
+    display: flex;
+    justify-content: center;
+}
+
+.newsletter-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+}
+
+/* Background liquid orbs */
+
+.newsletter-orb {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    filter: blur(3px);
+    opacity: .5;
+    pointer-events: none;
+    animation: liquidFloat 9s ease-in-out infinite alternate;
+}
+
+.newsletter-orb-one {
+    width: 300px;
+    height: 300px;
+    top: 10%;
+    left: -100px;
+    background: radial-gradient(
+        circle at 30% 30%,
+        #6ee7b7,
+        #059669 40%,
+        #064e3b 70%,
+        transparent
+    );
+    box-shadow: 0 0 100px rgba(16, 185, 129, .3);
+}
+
+.newsletter-orb-two {
+    width: 250px;
+    height: 250px;
+    right: -80px;
+    bottom: 5%;
+    background: radial-gradient(
+        circle at 30% 30%,
+        #f9a8d4,
+        #db2777 40%,
+        #701a75 70%,
+        transparent
+    );
+    animation-delay: -4s;
+}
+
+/* Header */
+
+.newsletter-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid rgba(110, 231, 183, .3);
+    border-radius: 50px;
+    background: rgba(16, 185, 129, .08);
+    color: #6ee7b7;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 12px #34d399;
+    animation: statusPulse 2s infinite;
+}
+
+.newsletter-eyebrow {
+    margin-top: 30px;
+    color: #f472b6;
+    font-size: 12px;
+    letter-spacing: 5px;
+}
+
+.newsletter-header h2 {
+    margin: 12px 0;
+    font-size: clamp(42px, 7vw, 76px);
+    font-weight: 800;
+    letter-spacing: -3px;
+}
+
+.newsletter-header h2 span {
+    background: linear-gradient(
+        90deg,
+        #6ee7b7,
+        #f472b6,
+        #c084fc
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.newsletter-description {
+    max-width: 550px;
+    margin: 15px auto 45px;
+    color: #a1a1aa;
+    line-height: 1.8;
+}
+
+/* Holographic glass card */
+
+.newsletter-card {
+    position: relative;
+    max-width: 540px;
+    margin: auto;
+    padding: 2px;
+    border-radius: 28px;
+    background: linear-gradient(
+        135deg,
+        #34d399,
+        rgba(255,255,255,.2),
+        #ec4899,
+        #8b5cf6,
+        #34d399
+    );
+    background-size: 300% 300%;
+    animation: holographicBorder 7s ease infinite;
+    box-shadow:
+        0 0 35px rgba(16, 185, 129, .12),
+        0 0 65px rgba(236, 72, 153, .1);
+    transition: transform .2s ease;
+    transform-style: preserve-3d;
+}
+
+.liquid-shine {
+    position: absolute;
+    inset: 0;
+    border-radius: 28px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.liquid-shine::before {
+    content: "";
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    top: -25%;
+    left: -150%;
+    background: linear-gradient(
+        110deg,
+        transparent 35%,
+        rgba(255,255,255,.08) 48%,
+        rgba(255,255,255,.2) 50%,
+        transparent 65%
+    );
+    animation: liquidShine 7s ease-in-out infinite;
+}
+
+.newsletter-card-content {
+    position: relative;
+    z-index: 1;
+    padding: 40px;
+    border-radius: 26px;
+    background: rgba(8, 15, 22, .92);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+}
+
+.newsletter-icon {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 20px;
+    color: #6ee7b7;
+    font-size: 25px;
+    background: linear-gradient(
+        135deg,
+        rgba(16,185,129,.2),
+        rgba(236,72,153,.2)
+    );
+    border: 1px solid rgba(255,255,255,.15);
+    box-shadow: 0 0 25px rgba(16,185,129,.2);
+}
+
+.newsletter-card h3 {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.newsletter-subtext {
+    margin: 8px 0 28px;
+    color: #9ca3af;
+    font-size: 14px;
+}
+
+/* Form fields */
+
+.newsletter-field {
+    margin-bottom: 22px;
+    text-align: left;
+}
+
+.newsletter-field label {
+    display: block;
+    margin-bottom: 10px;
+    color: #6ee7b7;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.newsletter-field input {
+    width: 100%;
+    padding: 16px;
+    color: white;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px;
+    outline: none;
+    transition: .3s ease;
+}
+
+.newsletter-field input:focus {
+    border-color: #34d399;
+    box-shadow: 0 0 15px rgba(16,185,129,.2);
+}
+
+.newsletter-field input::placeholder {
+    color: #6b7280;
+}
+
+/* Consent */
+
+.newsletter-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 25px 0;
+    text-align: left;
+    color: #9ca3af;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.newsletter-consent input {
+    margin-top: 3px;
+    accent-color: #34d399;
+}
+
+/* Submit button */
+
+.newsletter-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    padding: 17px;
+    border: 1px solid rgba(110,231,183,.5);
+    border-radius: 12px;
+    background: linear-gradient(100deg, #047857, #059669, #be185d);
+    color: white;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.newsletter-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(16,185,129,.4);
+}
+
+.newsletter-submit:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.newsletter-message {
+    min-height: 22px;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #6ee7b7;
+}
+
+.newsletter-message.error {
+    color: #fda4af;
+}
+
+.newsletter-footer {
+    margin-top: 30px;
+    color: #6b7280;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* Animations */
+
+@keyframes liquidFloat {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(40px, -35px) scale(1.15); }
+}
+
+@keyframes holographicBorder {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes liquidShine {
+    0%, 65% { left: -150%; }
+    100% { left: 150%; }
+}
+
+@keyframes statusPulse {
+    50% { opacity: .35; }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .newsletter-section {
+        padding: 75px 15px;
+    }
+
+    .newsletter-card-content {
+        padding: 27px 20px;
+    }
+
+    .newsletter-header h2 {
+        letter-spacing: -2px;
+    }
+
+    .newsletter-orb-one {
+        width: 180px;
+        height: 180px;
+    }
+
+    .newsletter-orb-two {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .newsletter-section *,
+    .newsletter-section *::before,
+    .newsletter-section *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

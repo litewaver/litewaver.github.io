@@ -14,7 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
 
 
-  <link rel="stylesheet" href="my-site/live-style.css" />
+  <link rel="stylesheet" href="./src/live-style.css" />
+  <link rel="stylesheet" href="./src/newsletter.css" />
 
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
@@ -185,6 +186,129 @@
     </ul>
 </div>
 
+</section>
+
+
+<section id="newsletter" class="newsletter-section">
+
+    <div class="newsletter-orb newsletter-orb-one"></div>
+    <div class="newsletter-orb newsletter-orb-two"></div>
+
+    <div class="newsletter-container">
+
+        <div class="newsletter-header">
+            <span class="newsletter-status">
+                <span class="status-dot"></span>
+                TRANSMISSION SYSTEM ONLINE
+            </span>
+
+            <p class="newsletter-eyebrow">LITEWAVER // 001</p>
+
+            <h2>
+                Stay in the
+                <span>loop.</span>
+            </h2>
+
+            <p class="newsletter-description">
+                Projects, experiments, development updates,
+                and things I'm building. Get the latest
+                feed transmissions directly in your inbox.
+            </p>
+        </div>
+
+        <div class="newsletter-card" id="newsletterCard">
+
+            <div class="liquid-shine"></div>
+
+            <div class="newsletter-card-content">
+
+                <div class="newsletter-icon">
+                    <i class="fa-solid fa-satellite-dish"></i>
+                </div>
+
+                <h3>Initialize subscription</h3>
+
+                <p class="newsletter-subtext">
+                    Join the development signal.
+                </p>
+
+                <form id="newsletterForm">
+
+                    <div class="newsletter-field">
+                        <label for="newsletterName">
+                            FIRST NAME
+                        </label>
+
+                        <input
+                            type="text"
+                            id="newsletterName"
+                            name="firstName"
+                            placeholder="Your name (optional)"
+                            maxlength="100"
+                        >
+                    </div>
+
+                    <div class="newsletter-field">
+                        <label for="newsletterEmail">
+                            EMAIL ADDRESS
+                        </label>
+
+                        <input
+                            type="email"
+                            id="newsletterEmail"
+                            name="email"
+                            placeholder="you@example.com"
+                            maxlength="254"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <label class="newsletter-consent">
+                        <input
+                            type="checkbox"
+                            id="newsletterConsent"
+                            required
+                        >
+
+                        <span>
+                            I agree to receive newsletter updates.
+                            I understand I can unsubscribe at any time.
+                        </span>
+                    </label>
+
+                    <button
+                        type="submit"
+                        class="newsletter-submit"
+                        id="newsletterSubmit"
+                    >
+                        <span>INITIALIZE SUBSCRIPTION</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <p
+                        id="newsletterMessage"
+                        class="newsletter-message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                </form>
+
+            </div>
+        </div>
+
+        <p class="newsletter-footer">
+            <i class="fa-solid fa-shield-halved"></i>
+            YOUR DATA STAYS SECURE. NO SPAM. JUST SIGNAL.
+        </p>
+
+    </div>
+</section>
+
+
+
+
 
 <script type="module" src="/src/js/spotify.js"></script>
 
@@ -203,9 +327,9 @@
 
         <!-- Update 1 -->
         <div class="border-l-2 border-emerald-400 pl-4">
-            <span class="text-xs text-gray-400">11/25/2026</span>
+            <span class="text-xs text-gray-400">12/01/2026</span>
             <p class="text-emerald-100 mt-1">
-                Building contact functionality with C#/.NET.
+                Learning JavaScript by building a habit tracker app
             </p>
         </div>
 
@@ -213,7 +337,7 @@
         <div class="border-l-2 border-emerald-400/40 pl-4">
             <span class="text-xs text-gray-400">11/2026</span>
             <p class="text-emerald-100 mt-1">
-                Improving mobile navigation and accessibility.
+                Improving mobile navigation and accessibility | building backend with C#
             </p>
         </div>
 
@@ -233,7 +357,8 @@
                transition-transform duration-300
                ease-out hover:scale-[1.02]"
     >
-
+<p class="text-emerald-100 text-center mt-3"></p>
+    currently open to work
 </div>
 
 
@@ -246,7 +371,7 @@
       <br>
 
     <button id="resumeButton"  class="cyber-btn transform hover:scale-105 transition-transform duration-300 ease-in-out  px-4 py-2 bg-950 border border-white rounded-lg shadow-md hover:bg-violet-300 focus:outline focus:ring-2 focus:ring-blue-400 focus:ring-opacity-75" id="power" !>
-      <a href="assets/vicjoseph-resume.pdf" target="_blank" rel="noopener noreferrer">
+      <a href="./assets/vicjoseph-resume.pdf" target="_blank" rel="noopener noreferrer">
         my resume (pdf)
          <img id="purpleGif" src="./assets/star-sticker-holographic.gif" alt="holographic" style="display: none; width:150px;">
       </a>
