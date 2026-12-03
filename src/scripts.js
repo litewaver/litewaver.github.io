@@ -237,7 +237,7 @@ window.addEventListener("resize", () => {
     </form>
 
     <div id="commentFeed" class="mt-8 space-y-4">
-        <!-- Comments appear here -->
+        /*Comments appear here */
     </div>
 
 </section>
@@ -289,3 +289,29 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const btn = document.getElementById('power');
   document.getElementById('replay').addEventListener('click', () => bootUp(btn));
   bootUp(btn);
+
+
+  document.getElementById("float-btn").addEventListener("click", () => {
+  document.getElementById("contact-form").scrollIntoView({ behavior: "smooth" });
+});
+
+const trigger = document.getElementById('trigger');
+const popup = document.getElementById('popup');
+
+
+const greetingText = document.getElementById("greeting");
+
+function updateGreeting() {
+  const hour = new Date().getHours();
+
+  if (hour < 12) {
+    greetingText.textContent = "Good morning!";
+  } else if (hour < 18) {
+    greetingText.textContent = "Good afternoon!";
+  } else {
+    greetingText.textContent = "Good evening!";
+  }
+}
+
+updateGreeting();
+setInterval(updateGreeting, 60000);
